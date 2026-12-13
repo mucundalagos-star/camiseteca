@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camiseteca: camisetas de fútbol en oferta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0B1B3F;--card:#12285A;--ink:#F2F6FF;--muted:#A9B8DA;--line:#26407F;--sky:#74ACDF;--sky-d:#8CC0F0;--sky-l:#173A78;--peach:#F6B40E;--peach-l:#3B3412;--peach-d:#FFD66B;--gold:#F6B40E;--btn:#74ACDF;--btn-t:#0B1B3F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.1;margin:0}
+a{color:var(--sky-d)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.flag{height:38px;background:linear-gradient(#74ACDF 33.33%,#fff 33.33% 66.66%,#74ACDF 66.66%);position:relative}
+.flag::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#F6B40E;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(246,180,14,.35)}
+.tabs{max-width:1180px;margin:0 auto;padding:0 20px 16px;overflow-x:auto}
+.tw{display:flex;gap:6px;border-bottom:2px solid var(--line);min-width:max-content}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:400 18px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;cursor:pointer;margin-bottom:-2px}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--peach)}
+header{max-width:1180px;margin:0 auto;padding:18px 20px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:44px;height:44px}
+.logo b{font:400 34px Anton,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.upd{margin-left:auto;font-size:14px;color:var(--muted)}
+.hero{max-width:1180px;margin:0 auto;padding:18px 20px 22px}
+.hero h1{font-size:clamp(36px,8vw,74px);max-width:13ch;line-height:1.02}
+.hero p{margin:10px 0 16px;color:var(--muted);max-width:60ch}
+.sb{display:flex;gap:8px;max-width:560px}
+.sb input{flex:1;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:4px;background:var(--card)}
+.btn{background:var(--btn);color:var(--btn-t);border:0;border-radius:4px;padding:12px 18px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--peach)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+aside{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+aside h2{flex:0 0 100%;font-size:18px;margin:0}
+.f{flex:1 1 160px;min-width:150px}.f label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.f select{width:100%;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.f input[type=range]{width:100%;accent-color:var(--sky-d)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:0 6px 8px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar .n{font-weight:700}.bar select{margin-left:auto;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+#tg{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .12s,box-shadow .12s}
+.c:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--peach);border-color:var(--peach)}
+.sw{height:96px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--sky-l);color:var(--sky-d);position:relative}
+.sw svg{width:62px;height:62px}
+.sw.r{background:var(--peach-l);color:var(--peach-d)}
+.off{position:absolute;top:8px;right:8px;background:var(--peach);color:#1A1400;font-weight:700;font-size:14px;padding:2px 8px;border-radius:3px;transform:rotate(4deg)}
+.q{position:absolute;top:8px;left:8px;background:#0B1B3F;border:2px solid var(--sky);color:var(--sky-d);font:400 15px Anton,Impact,sans-serif;letter-spacing:.5px;padding:1px 7px;border-radius:3px}
+.q.mid{border-color:var(--peach);color:var(--peach-d)}
+.q.lo{border-color:var(--line);color:var(--muted)}
+.qb{display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--sky);padding:6px 10px;margin:8px 0;font-size:14px;color:var(--muted)}
+.qb b{color:var(--ink);font-size:16px}
+.c h3{font:700 16px/1.25 Barlow,sans-serif;text-transform:none;letter-spacing:0}
+.m{font-size:13px;color:var(--muted)}
+.pr{display:flex;align-items:baseline;gap:8px}.pr b{font:400 26px Anton,Impact,sans-serif;color:var(--sky-d)}.pr s{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--sky-l);color:var(--sky-d)}
+.tag.I{background:var(--peach-l);color:var(--peach-d)}.tag.dn{background:var(--peach);color:#1A1400}
+.tag.S{background:var(--line);color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
+.loc{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
+.loc h2{font-size:26px;margin-bottom:12px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px}.lc p{margin:2px 0 8px;color:var(--muted);font-size:14px}
+footer{max-width:1180px;margin:0 auto;padding:10px 20px 34px;color:var(--muted);font-size:14px}
+.mo{position:fixed;inset:0;background:rgba(20,26,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.mo[hidden]{display:none}
+.md{background:var(--card);border:2px solid var(--peach);box-shadow:8px 8px 0 var(--sky);border-radius:8px;max-width:460px;width:100%;padding:20px;max-height:90vh;overflow:auto}
+.md h2{font-size:24px;margin:10px 0 6px}
+.md .sw{height:120px}.md .sw svg{width:80px;height:80px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:820px){aside{display:none}aside.open{display:flex}#tg{display:inline-block}.upd{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sh" viewBox="0 0 48 48"><path fill="currentColor" d="M16 5 6 10 2 19l8 4 3-3v23h22V20l3 3 8-4-4-9-10-5q-8 6-16 0z"/><path fill="#F6B40E" d="m24 17 1.9 4 4.3.5-3.2 3 .9 4.3-3.9-2.2-3.9 2.2.9-4.3-3.2-3 4.3-.5z"/></symbol></svg>
+<div class="flag"></div>
+<header>
+<a class="logo" href="#"><svg viewBox="0 0 48 48" aria-hidden="true" style="color:#74ACDF"><use href="#sh"/></svg><b>camiseteca</b></a>
+<span class="upd" id="upd"></span>
+</header>
+<section class="hero">
+<h1>Todas las camisetas de Argentina, en un solo lugar</h1>
+<p>Comparamos precios de tiendas argentinas para que encuentres la tuya al mejor valor. Elegí, mirá el detalle y comprala directo en la tienda.</p>
+<div class="sb"><input id="q" type="search" placeholder="Buscá un equipo, un año o un jugador" aria-label="Buscar camisetas"><button class="btn" id="tg" type="button">Filtros</button></div>
+</section>
+<nav class="tabs" id="tabs" aria-label="Tipo de producto"><div class="tw"><button type="button" data-v="c" data-l="Camisetas">Camisetas</button><button type="button" data-v="Shorts" data-l="Shorts">Shorts</button><button type="button" data-v="Pantalones, buzos y camperas" data-l="Buzos y camperas">Buzos y camperas</button><button type="button" data-v="Remeras y prematch" data-l="Remeras">Remeras</button><button type="button" data-v="Accesorios" data-l="Accesorios">Accesorios</button><button type="button" data-v="Kits de estampa" data-l="Kits de estampa">Kits de estampa</button><button type="button" data-v="" data-l="Todo">Todo</button></div></nav>
+<div class="wrap">
+<aside id="fl" aria-label="Filtros">
+<h2>Filtros</h2>
+<select id="ty" hidden aria-hidden="true"></select>
+<div class="f"><label for="g">Liga o país</label><select id="g"></select></div>
+<div class="f"><label for="k">Equipación</label><select id="k"></select></div>
+<div class="f"><label for="c">Original o importada</label><select id="c"></select></div>
+<div class="f"><label for="s">Temporada</label><select id="s"></select></div>
+<div class="f"><label for="t">Tienda</label><select id="t"></select></div>
+<div class="f"><label for="qm">Precio/Calidad mínimo</label><select id="qm"><option value="0">Todos</option><option value="8">8 o más</option><option value="6">6 o más</option><option value="4">4 o más</option></select></div>
+<div class="f"><label for="mx">Precio máximo: <span id="mxv"></span></label><input id="mx" type="range" min="20000" max="350000" step="5000" value="350000"></div>
+<label class="chk"><input id="of" type="checkbox"> Solo con descuento</label>
+<button class="btn alt" id="rs" type="button">Limpiar filtros</button>
+</aside>
+<main>
+<div class="bar"><span class="n" id="cnt"></span>
+<select id="so" aria-label="Ordenar"><option value="q">Mejor precio/calidad</option><option value="d">Mayor descuento</option><option value="a">Menor precio</option><option value="z">Mayor precio</option></select></div>
+<div class="grid" id="gr"></div>
+</main>
+</div>
+<section class="loc"><h2>Locales para visitar</h2><div class="lg" id="lg"></div></section>
+<footer>Precios actualizados automáticamente por última vez el <span id="fd"></span> y sujetos a cambios en cada tienda. Camiseteca no vende camisetas: te lleva a la tienda original. “Importada” es el rótulo que usa la tienda y suele indicar que no es una versión oficial. “Sin confirmar” significa que la tienda no lo aclara. Precio/Calidad: 10/10 es una camiseta original a $60.000. Cada camiseta pierde puntos si no es original (−2,5 si no está confirmado, −4 si es importada) y según cuánto se aleja de $60.000 (hasta −5).</footer>
+<div class="flag"></div>
+<div class="mo" id="mo" hidden><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<script>
+function app(DATA){
+var UPD=DATA.actualizado_texto;
+var ST={
+"Soccer Store":{u:"https://www.soccerstore.com.ar/",a:"Riobamba 739, Merlo, Buenos Aires"},
+"Libero":{u:"https://www.liberocamisetas.com/"},
+"LeGolf":{u:"https://indumentarialegolf.com/",a:"Constantino Gaito 2825, San Justo, Buenos Aires"},
+"Tienda de Casacas":{u:"https://tiendadecasacas.com.ar/"},
+"Tomydeportes":{u:"https://www.tomydeportes.com.ar/",a:"Lavalle 711, Microcentro, CABA"},
+"Area Nueve":{u:"https://www.areanueve.com/",a:"Libertad 1074, CABA"},
+"Dexter":{u:"https://www.dexter.com.ar/categorias/futbol"},
+"Templo del Fútbol":{u:"https://www.templodelfutbol.com.ar/"},
+"Puma":{u:"https://ar.puma.com/deportes/futbol/camisetas-de-futbol"}};
+var TP="https://www.templodelfutbol.com.ar/",SS="https://www.soccerstore.com.ar/productos/",LB="https://www.liberocamisetas.com/productos/",LG="https://indumentarialegolf.com/producto/",TM="https://www.tomydeportes.com.ar/productos/";
+var CAMK=["Titular","Suplente","Tercera","Arquero","Retro","Niños","Especial"];
+var R=DATA.productos.map(function(p,i){
+var h=p.historial||[],ant=0;
+for(var j=h.length-2;j>=0;j--){if(h[j][1]!==p.precio){ant=h[j][1];break}}
+return{i:i,n:p.nombre,g:p.grupo,k:p.tipo,s:ns(p.temporada||""),c:p.condicion,t:p.tienda,p:p.precio,o:p.precio_lista||0,
+u:p.url||(ST[p.tienda]||{}).u||"#",d:p.precio_lista?Math.round((1-p.precio/p.precio_lista)*100):0,
+q:CAMK.indexOf(p.tipo)>-1?score(p.condicion,p.precio):null,b:ant>p.precio?ant:0}});
+var CN={O:"Original",I:"Importada",S:"Sin confirmar"};
+function pen(c,p){return[c==="O"?0:c==="S"?2.5:4,Math.min(5,Math.abs(p-60000)/60000*5)]}
+function score(c,p){var x=pen(c,p);return Math.max(0,Math.round((10-x[0]-x[1])*10)/10)}
+function qc(v){return v>=8?"hi":v>=5?"mid":"lo"}
+function f1(n){return(n%1?n.toFixed(1):String(n)).replace(".",",")}
+function ns(s){var m=String(s).match(/^(\d{4})[\/-](\d{2,4})$/);return m?m[1].slice(2)+"/"+m[2].slice(-2):s}
+function sy(s){var y;if(/^\d{2}\/\d{2}$/.test(s)){y=+s.slice(0,2);return y>=50?1900+y:2000+y}return+s}
+function fillS(){var c={};R.forEach(function(r){if(CAMK.indexOf(r.k)>-1)c[r.s]=(c[r.s]||0)+1});var ks=Object.keys(c).sort(function(a,b){return sy(b)-sy(a)||(a<b?1:-1)});var gs=[["Actuales (2025 en adelante)",function(y){return y>=2025}],["Recientes (2020 a 2024)",function(y){return y>=2020&&y<2025}],["Retro (antes de 2020)",function(y){return y<2020}]];$("s").innerHTML='<option value="">Todas</option>'+gs.map(function(g){var o=ks.filter(function(k){return g[1](sy(k))});return o.length?'<optgroup label="'+g[0]+'">'+o.map(function(k){return'<option value="'+esc(k)+'">'+esc(k)+' ('+c[k]+')</option>'}).join("")+'</optgroup>':""}).join("")}
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return "$"+n.toLocaleString("es-AR")};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var maps=function(a){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a)};
+function fill(id,label,vals){$(id).innerHTML='<option value="">'+label+'</option>'+vals.map(function(v){var x=Array.isArray(v)?v:[v,v];return'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join("")}
+function uniq(k){return R.map(function(r){return r[k]}).filter(function(v,i,a){return a.indexOf(v)===i}).sort()}
+fill("g","Todas",uniq("g"));fill("k","Todas",uniq("k"));fill("c","Todas",[["O","Original"],["I","Importada"],["S","Sin confirmar"]]);
+$("ty").innerHTML='<option value="c">Camisetas</option><option>Shorts</option><option>Pantalones, buzos y camperas</option><option>Remeras y prematch</option><option>Accesorios</option><option>Kits de estampa</option><option value="">Todos los productos</option>';fillS();fill("t","Todas",uniq("t"));
+$("upd").textContent="Actualizado el "+UPD;$("fd").textContent=UPD;
+function view(){
+var q=$("q").value.trim().toLowerCase(),g=$("g").value,k=$("k").value,c=$("c").value,s=$("s").value,t=$("t").value,mx=+$("mx").value,of=$("of").checked,so=$("so").value,qm=+$("qm").value,ty=$("ty").value;
+$("mxv").textContent=fmt(mx);document.querySelectorAll("#tabs button").forEach(function(b){var v=b.dataset.v;b.setAttribute("aria-pressed",String(v===ty));var n=R.filter(function(r){return !v||(v==="c"?CAMK.indexOf(r.k)>-1:r.k===v)}).length;b.textContent=b.dataset.l+" ("+n+")"});
+var L=R.filter(function(r){return(!q||(r.n+" "+r.t+" "+r.s).toLowerCase().indexOf(q)>-1)&&(!g||r.g===g)&&(!k||r.k===k)&&(!c||r.c===c)&&(!s||r.s===s)&&(!t||r.t===t)&&r.p<=mx&&(!qm||(r.q!=null&&r.q>=qm))&&(!ty||(ty==="c"?CAMK.indexOf(r.k)>-1:r.k===ty))&&(!of||r.d>0)});
+L.sort(function(a,b){return so==="q"?((b.q==null?-1:b.q)-(a.q==null?-1:a.q))||(a.p-b.p):so==="a"?a.p-b.p:so==="z"?b.p-a.p:(b.d-a.d)||(a.p-b.p)});
+$("cnt").textContent=L.length+(L.length===1?" camiseta":" camisetas");
+$("gr").innerHTML=L.length?L.map(function(r){return'<button class="c" data-i="'+r.i+'"><div class="sw'+(r.c==="I"?" r":"")+'"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sh"/></svg>'+(r.d?'<span class="off">-'+r.d+'%</span>':"")+(r.q!=null?'<span class="q '+qc(r.q)+'" title="Precio/Calidad">'+f1(r.q)+'/10</span>':"")+'</div><h3>'+esc(r.n)+'</h3><span class="m">'+esc(r.t)+' · '+esc(r.k)+'</span><div class="pr"><b>'+fmt(r.p)+'</b>'+(r.o?'<s>'+fmt(r.o)+'</s>':"")+'</div><span class="tag '+r.c+'">'+CN[r.c]+'</span>'+(r.b?' <span class="tag dn">Bajó de '+fmt(r.b)+'</span>':"")+'</button>'}).join(""):'<div class="empty">No encontramos camisetas con esos filtros. Probá quitar alguno o limpiarlos todos.</div>';
+}
+function open(i){var r=R[i],s=ST[r.t],x=pen(r.c,r.p);
+$("md").innerHTML='<div class="sw'+(r.c==="I"?" r":"")+'"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sh"/></svg></div><h2>'+esc(r.n)+'</h2><p class="m">'+esc(r.t)+' · '+esc(r.k)+(r.s?' · temporada '+esc(r.s):"")+'</p><div class="pr"><b>'+fmt(r.p)+'</b>'+(r.o?'<s>'+fmt(r.o)+'</s> <span class="tag">-'+r.d+'%</span>':"")+'</div><p><span class="tag '+r.c+'">'+CN[r.c]+'</span></p>'+(r.q!=null?'<div class="qb"><b>Precio/Calidad: '+f1(r.q)+'/10</b><span>Autenticidad: −'+f1(x[0])+' pts</span><span>Distancia al precio ideal ($60.000): −'+f1(Math.round(x[1]*10)/10)+' pts</span></div>':"")+'<p class="m">Precio de lista en '+esc(r.t)+' el '+UPD+'. Algunas tiendas dan un descuento extra por transferencia o llevando más de una: lo ves en su sitio.</p><div class="row"><a class="btn" href="'+esc(r.u)+'" target="_blank" rel="noopener">Ver en '+esc(r.t)+'</a>'+(s.a?'<a class="btn alt" href="'+maps(s.a)+'" target="_blank" rel="noopener">Cómo llegar al local</a>':"")+'<button class="btn alt" id="x" type="button">Cerrar</button></div>'+(r.u===s.u?'<p class="m">Te llevamos a la tienda; ahí buscá el modelo por su nombre.</p>':"");
+$("mo").hidden=false;$("x").focus();$("x").onclick=close}
+function close(){$("mo").hidden=true}
+$("gr").onclick=function(e){var b=e.target.closest(".c");if(b)open(+b.dataset.i)};
+$("mo").onclick=function(e){if(e.target===$("mo"))close()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+["q","g","k","c","s","t","mx","qm","ty","of","so"].forEach(function(id){$(id).addEventListener("input",view)});
+$("rs").onclick=function(){["q"].forEach(function(i){$(i).value=""});["g","k","c","s","t"].forEach(function(i){$(i).value=""});$("mx").value=350000;$("qm").value=0;$("ty").value="c";$("of").checked=false;view()};
+$("tg").onclick=function(){$("fl").classList.toggle("open")};
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(b){$("ty").value=b.dataset.v;view()}};
+$("lg").innerHTML=Object.keys(ST).map(function(n){var s=ST[n];return'<div class="lc"><h3>'+esc(n)+'</h3><p>'+(s.a?esc(s.a):"Solo online o varias sucursales")+'</p>'+(s.a?'<a href="'+maps(s.a)+'" target="_blank" rel="noopener">Ver en Google Maps</a>':'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">Ir a la tienda</a>')+'</div>'}).join("");
+view();
+}
+fetch("data/productos.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(app).catch(function(e){document.getElementById("gr").innerHTML='<div class="empty">No pudimos cargar los productos. Probá recargar la página.</div>';console.error(e)});
+</script>
+</body>
+</html>
