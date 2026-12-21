@@ -1,0 +1,101 @@
+{
+  "dias_vencimiento": 10,
+  "fuentes": [
+    {
+      "tienda": "Soccer Store",
+      "plataforma": "tiendanube",
+      "cond_defecto": "S",
+      "activa": true,
+      "max_paginas": 12,
+      "categorias": [
+        "https://www.soccerstore.com.ar/afa/",
+        "https://www.soccerstore.com.ar/futbol-argentino/boca-juniors/",
+        "https://www.soccerstore.com.ar/futbol-argentino/river1/",
+        "https://www.soccerstore.com.ar/futbol-argentino/otros/",
+        "https://www.soccerstore.com.ar/futbol-argentino/independiente/",
+        "https://www.soccerstore.com.ar/futbol-argentino/san-lorenzo/",
+        "https://www.soccerstore.com.ar/futbol-argentino/velez-sarsfield/",
+        "https://www.soccerstore.com.ar/futbol-argentino/primera-division/",
+        "https://www.soccerstore.com.ar/futbol-argentino/ascenso/",
+        "https://www.soccerstore.com.ar/futbol-internacional/premier-league/",
+        "https://www.soccerstore.com.ar/futbol-internacional/la-liga/",
+        "https://www.soccerstore.com.ar/futbol-internacional/serie-a/",
+        "https://www.soccerstore.com.ar/futbol-internacional/bundesliga/",
+        "https://www.soccerstore.com.ar/futbol-internacional/brasileirao/",
+        "https://www.soccerstore.com.ar/futbol-internacional/resto-del-mundo/",
+        "https://www.soccerstore.com.ar/futbol-internacional/mundial-2026/",
+        "https://www.soccerstore.com.ar/retro/",
+        "https://www.soccerstore.com.ar/ninos/",
+        "https://www.soccerstore.com.ar/importadas/modo-jugador/",
+        "https://www.soccerstore.com.ar/shorts/"
+      ]
+    },
+    {
+      "tienda": "Libero",
+      "plataforma": "tiendanube",
+      "cond_defecto": "S",
+      "activa": true,
+      "max_paginas": 6,
+      "categorias": [
+        "https://www.liberocamisetas.com/todas-las-temporadas/temporada-2027/",
+        "https://www.liberocamisetas.com/todos-los-productos/camisetas-retro/",
+        "https://www.liberocamisetas.com/todas-las-ligas-y-federaciones/clubes-y-selecciones-america/liga-de-argentina/",
+        "https://www.liberocamisetas.com/todas-las-ligas-y-federaciones/clubes-y-selecciones-america/seleccion-argentina-historicas/",
+        "https://www.liberocamisetas.com/todos-los-productos/shorts/"
+      ]
+    },
+    {
+      "tienda": "LeGolf",
+      "plataforma": "woocommerce",
+      "cond_defecto": "I",
+      "activa": true,
+      "base": "https://indumentarialegolf.com",
+      "categorias": ["camisetas-deportivas"],
+      "categorias_html": ["https://indumentarialegolf.com/categoria-producto/camisetas-deportivas/"]
+    },
+    {
+      "tienda": "Templo del Fútbol",
+      "plataforma": "vtex",
+      "cond_defecto": "O",
+      "activa": true,
+      "base": "https://www.templodelfutbol.com.ar",
+      "rutas": [
+        "templo-del-futbol/indumentaria/camisetas-de-futbol",
+        "templo-del-futbol/indumentaria/camperas---rompevientos/shorts-de-futbol"
+      ]
+    },
+    {
+      "tienda": "Tienda de Casacas",
+      "plataforma": "tiendanube",
+      "cond_defecto": "S",
+      "activa": true,
+      "max_paginas": 10,
+      "categorias": ["https://tiendadecasacas.com.ar/productos/"]
+    },
+    {
+      "tienda": "Tomydeportes",
+      "plataforma": "tiendanube",
+      "cond_defecto": "O",
+      "activa": true,
+      "max_paginas": 10,
+      "categorias": ["https://www.tomydeportes.com.ar/productos/"]
+    },
+    {
+      "tienda": "Area Nueve",
+      "plataforma": "tiendanube",
+      "cond_defecto": "S",
+      "activa": true,
+      "max_paginas": 10,
+      "categorias": ["https://www.areanueve.com/productos/"]
+    },
+    {
+      "tienda": "Dexter",
+      "plataforma": "vtex",
+      "cond_defecto": "O",
+      "activa": false,
+      "nota": "Sin confirmar la plataforma. Activar y probar con: python scraper/run.py --fuente Dexter --probar",
+      "base": "https://www.dexter.com.ar",
+      "rutas": ["futbol"]
+    }
+  ]
+}
